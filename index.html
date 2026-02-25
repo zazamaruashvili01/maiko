@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>მაიკო💙</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:1s;
+    overflow:hidden;
+}
+
+/* ღილაკი */
+button{
+    padding:20px 60px;
+    font-size:24px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    transition:0.4s;
+    backdrop-filter: blur(10px);
+    background:white;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* ეტაპების ფონი */
+.stage1{
+    background: linear-gradient(135deg,#667eea,#764ba2);
+}
+.stage2{
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+.stage3{
+    background: linear-gradient(135deg,#a18cd1,#fbc2eb);
+}
+.stage4{
+    background: linear-gradient(135deg,#f6d365,#fda085);
+}
+.stage5{
+    background: linear-gradient(135deg,#ff6a88,#ff99ac);
+}
+
+/* საბოლოო ტექსტი */
+.final-text{
+    position:absolute;
+    font-size:80px;
+    color:white;
+    letter-spacing:5px;
+    opacity:0;
+    animation: fadeIn 2s forwards;
+    text-shadow: 0 0 25px rgba(255,255,255,0.9);
+}
+
+@keyframes fadeIn{
+    to{
+        opacity:1;
+    }
+}
+
+/* ანიმაციური წრეები */
+.circle{
+    position:absolute;
+    border-radius:50%;
+    animation: float 8s infinite linear;
+    opacity:0.5;
+}
+
+@keyframes float{
+    from{
+        transform: translateY(100vh) scale(0);
+    }
+    to{
+        transform: translateY(-10vh) scale(1);
+    }
+}
+</style>
+</head>
+
+<body class="stage1">
+
+<button id="btn">დააკლიკე</button>
+
+<script>
+let stage = 1;
+const btn = document.getElementById("btn");
+const body = document.body;
+
+const buttonTexts = [
+    "დააკლიკე",
+    "ერთხელაც",
+    "კიდევ ერთხელ :)",
+    "ბოლოჯერაც"
+];
+
+btn.addEventListener("click", () => {
+
+    if(stage <= 4){
+
+        body.className = "stage" + stage;
+
+        // ღილაკის ტექსტის შეცვლა
+        btn.innerText = buttonTexts[stage-1];
+
+        // ანიმაციური წრეები
+        for(let i=0;i<12;i++){
+            let circle = document.createElement("div");
+            circle.classList.add("circle");
+            circle.style.width = Math.random()*60 + "px";
+            circle.style.height = circle.style.width;
+            circle.style.left = Math.random()*100 + "vw";
+            circle.style.background = "white";
+            circle.style.animationDuration = (5 + Math.random()*5) + "s";
+            body.appendChild(circle);
+
+            setTimeout(()=> circle.remove(),8000);
+        }
+
+        stage++;
+
+    } else if(stage === 5){
+
+        body.className = "stage5";
+        btn.style.display = "none";
+
+        const text = document.createElement("div");
+        text.classList.add("final-text");
+        text.innerText = "Miss You";
+        body.appendChild(text);
+
+        stage++;
+    }
+
+});
+</script>
+
+</body>
+</html>
